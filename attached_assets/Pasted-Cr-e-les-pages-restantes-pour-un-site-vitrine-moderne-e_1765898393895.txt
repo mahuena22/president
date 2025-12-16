@@ -1,0 +1,49 @@
+Crée les pages restantes pour un site vitrine moderne et élégant pour "Le Président Djangoun", star de la mode africaine. Le site utilise Next.js (app router ou pages router) et TailwindCSS. Les pages déjà créées sont Accueil et Contact, mais il faut maintenant générer l'**Accueil complète**, **Produits**, et **À propos** avec les fonctionnalités suivantes :
+
+1️⃣ Page Accueil (/)
+- Section héro plein écran avec images du Président Djangoun en arrière-plan
+- Slogan centré : « La mode africaine réinventée par le Président »
+- Boutons : “Voir la collection” → /produits, “Commander via WhatsApp” → lien WhatsApp cliquable
+- **Section Collection phare** : grille de 4 à 6 produits en vedette
+    - Chaque carte : image + nom + prix + bouton “Acheter sur WhatsApp”
+- **Section Qui suis-je** : texte court + photo du Président
+- **Appel à l'action central** : gros bouton WhatsApp cliquable
+
+2️⃣ Page Produits (/produits)
+- Grille responsive :
+    - Mobile : 2 colonnes
+    - Desktop : 3 à 4 colonnes
+    - Affichage de 16 produits
+- Chaque carte produit contient : image, nom, prix, catégorie (Homme / Femme / Mixte), bouton “Voir détails”, bouton “Acheter sur WhatsApp”
+- Bouton commander WhatsApp avec message prérempli : "Bonjour Président Djangoun, je veux commander [nom du produit] taille [choix de taille]"
+
+3️⃣ Page Détails d’un produit (/produits/[id])
+- Grande image du vêtement
+- Nom, prix, catégorie
+- Description détaillée
+- Bouton “Commander sur WhatsApp” avec message prérempli incluant le nom du produit et la taille
+
+4️⃣ Page À propos (/a-propos)
+- Biographie fictive du Président Djangoun
+- Photo du Président
+- Citation inspirante
+- Texte clair et élégant
+
+🎨 Style général :
+- Couleur principale : Or #B8860B
+- Couleur accent : Marron #8B4513
+- Fond clair ou blanc
+- Typographie lisible et chic
+- Animations douces au hover
+- Responsive mobile/tablette/desktop
+- Boutons WhatsApp cliquables avec message prérempli
+- Navigation fluide avec Next.js Link
+
+⚙️ Fonctionnalités techniques :
+- Code propre et modulable avec composants React et TailwindCSS
+- Utiliser Next.js Link pour navigation interne
+- Grilles responsive pour produits
+- Cartes produits animées au hover
+- Boutons WhatsApp avec message pré-rempli
+
+Génère le **code complet de chaque page** prêt à être copié-collé dans un projet Next.js avec TailwindCSS, incluant tous les imports nécessaires, les composants React et les classes Tailwind.

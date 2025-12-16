@@ -1,27 +1,59 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { products, getProductById, getWhatsAppLink } from '@/data/products';
+import { useState, use } from 'react';
+import { products, getProductById, getWhatsAppLink, sizes } from '@/data/products';
 
 interface Props {
   params: Promise<{ id: string }>;
 }
 
-export function generateStaticParams() {
-  return products.map((product) => ({
-    id: product.id,
-  }));
-}
-
-export default async function ProductDetailPage({ params }: Props) {
-  const { id } = await params;
+export default function ProductDetailPage({ params }: Props) {
+  const { id } = use(params);
   const product = getProductById(id);
+  const [selectedSize, setSelectedSize] = useState('M');
 
   if (!product) {
-    notFound();
+    return (
+      <div className="min-h-screen bg-[#FFFDF7] py-20 flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-3xl font-bold text-[#1a1a1a] mb-4">Produit non trouvé</h1>
+          <Link href="/produits" className="text-[#B8860B] hover:underline">
+            Retour aux produits
+          </Link>
+        </div>
+      </div>
+    );
   }
 
-  const whatsappMessage = `Bonjour, je suis intéressé(e) par le produit "${product.name}" (${product.price}). Pouvez-vous me donner plus d'informations ?`;
+  const whatsappMessage = `Bonjour Président Djangoun, je veux commander ${product.name} taille ${selectedSize}`;
+
+  const getCategoryColor = (category: string) => {
+    switch (category) {
+      case 'homme':
+        return 'bg-[#8B4513]';
+      case 'femme':
+        return 'bg-[#B8860B]';
+      case 'mixte':
+        return 'bg-gradient-to-r from-[#8B4513] to-[#B8860B]';
+      default:
+        return 'bg-[#B8860B]';
+    }
+  };
+
+  const getCategoryLabel = (category: string) => {
+    switch (category) {
+      case 'homme':
+        return 'Homme';
+      case 'femme':
+        return 'Femme';
+      case 'mixte':
+        return 'Mixte';
+      default:
+        return category;
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#FFFDF7] py-20">
@@ -47,12 +79,8 @@ export default async function ProductDetailPage({ params }: Props) {
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
             <div className="absolute top-6 right-6">
-              <span className={`px-4 py-2 rounded-full text-sm font-semibold uppercase ${
-                product.category === 'homme' 
-                  ? 'bg-[#8B4513] text-white' 
-                  : 'bg-[#B8860B] text-white'
-              }`}>
-                {product.category}
+              <span className={`px-4 py-2 rounded-full text-sm font-semibold uppercase text-white ${getCategoryColor(product.category)}`}>
+                {getCategoryLabel(product.category)}
               </span>
             </div>
           </div>
@@ -66,8 +94,27 @@ export default async function ProductDetailPage({ params }: Props) {
               {product.price}
             </p>
 
-            <div className="prose prose-lg text-gray-600 mb-10">
+            <div className="prose prose-lg text-gray-600 mb-8">
               <p>{product.description}</p>
+            </div>
+
+            <div className="mb-8">
+              <h3 className="text-lg font-semibold text-[#1a1a1a] mb-4">Choisir la taille</h3>
+              <div className="flex flex-wrap gap-3">
+                {sizes.map((size) => (
+                  <button
+                    key={size}
+                    onClick={() => setSelectedSize(size)}
+                    className={`px-6 py-3 rounded-lg font-semibold transition-all ${
+                      selectedSize === size
+                        ? 'bg-[#B8860B] text-white'
+                        : 'bg-white border-2 border-[#B8860B] text-[#B8860B] hover:bg-[#B8860B] hover:text-white'
+                    }`}
+                  >
+                    {size}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="space-y-4">
@@ -111,6 +158,12 @@ export default async function ProductDetailPage({ params }: Props) {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                   Livraison disponible
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-[#B8860B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  Retouches gratuites
                 </li>
               </ul>
             </div>
